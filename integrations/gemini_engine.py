@@ -1,5 +1,4 @@
-from google import genai
-from google.genai import types
+from google.genai import types, Client
 import ast
 import os
 from dotenv import load_dotenv
@@ -8,7 +7,7 @@ load_dotenv()
 GEM_CLIENT_ID = os.getenv('API_KEY')
 
 def gemini_engine(photo):
-    client = genai.Client(api_key=GEM_CLIENT_ID)
+    client = Client(api_key=GEM_CLIENT_ID)
 
     response = client.models.generate_content(
         model="gemini-2.5-flash-lite", 

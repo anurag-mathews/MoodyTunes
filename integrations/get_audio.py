@@ -3,7 +3,6 @@ from dotenv import load_dotenv
 import spotipy
 from spotipy.oauth2 import SpotifyClientCredentials
 import requests
-from io import BytesIO
 import re
 
 load_dotenv()
