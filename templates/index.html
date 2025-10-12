@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh;">
+        <h1 style="text-align: center;">Welcome to MoodyTunes</h1>
+        <p style="text-align: center;">Your one-stop solution for music emotion analysis.</p>
+        <form id="photoForm" action="/getEmotionSong" method="post" enctype="multipart/form-data" style="margin-top: 2em;">
+            <video id="video" width="320" height="240" autoplay style="border-radius: 8px; margin-bottom: 1em;"></video>
+            <canvas id="canvas" width="320" height="240" style="display:none; border-radius: 8px; margin-bottom: 1em;"></canvas>
+            <input type="hidden" name="photo" id="photoInput">
+            <button type="button" id="captureBtn" style="padding: 0.75em 2em; font-size: 1.1em; border-radius: 8px; background-color: #4a90e2; color: white; border: none; cursor: pointer; margin-bottom: 1em;">
+                Take a Picture
+            </button>
+            <button type="submit" id="submitBtn" style="padding: 0.75em 2em; font-size: 1.1em; border-radius: 8px; background-color: #4a90e2; color: white; border: none; cursor: pointer;" disabled>
+                Submit
+            </button>
+        </form>
+    </div>
+    <script>
+        const video = document.getElementById('video');
+        const canvas = document.getElementById('canvas');
+        const captureBtn = document.getElementById('captureBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const photoInput = document.getElementById('photoInput');
+
+        // Access the camera
+        navigator.mediaDevices.getUserMedia({ video: true })
+            .then(stream => {
+                video.srcObject = stream;
+            })
+            .catch(err => {
+                alert('Could not access camera: ' + err);
+            });
+
+        captureBtn.onclick = function() {
+            // Draw the current frame to the canvas
+            canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+            // Pause the video
+            video.pause();
+            // Hide the video and show the canvas
+            video.style.display = 'none';
+            canvas.style.display = 'block';
+            // Get the image data
+            const dataURL = canvas.toDataURL('image/png');
+            photoInput.value = dataURL;
+            submitBtn.disabled = false;
+        };
+    </script>
+{% endblock %}

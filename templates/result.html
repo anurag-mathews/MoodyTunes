@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Song Suggestion</h1>
+    <div id="popup" style="cursor:pointer; padding:10px; background:#eee; border:1px solid #ccc; width:max-content;">
+        Click to see song
+    </div>
+    <div id="song-suggestion" style="display:none;">
+        <p>Based on the analysis, we suggest the following song:</p>
+        <h2>{{ song_title }}</h2>
+        <p>Artist: {{ artist }}</p>
+        <div id="embed-iframe"></div>
+    </div>
+    <script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+    <script>
+        document.getElementById('popup').onclick = function() {
+            this.style.display = 'none';
+            document.getElementById('song-suggestion').style.display = 'block';
+            // Play audio in Spotify iframe if available
+            if (window.spotifyEmbedController && typeof window.spotifyEmbedController.play === "function") {
+                window.spotifyEmbedController.play();
+            }
+        };
+
+        window.onSpotifyIframeApiReady = (IFrameAPI) => {
+            const element = document.getElementById('embed-iframe');
+            const track_id = "{{ track_id }}";
+            const options = {
+                uri: `spotify:track:${track_id}`,
+            };
+            const callback = (EmbedController) => {
+                // Save controller globally for later use
+                window.spotifyEmbedController = EmbedController;
+            };
+            IFrameAPI.createController(element, options, callback);
+        };
+
+
+    </script>
+{% endblock %}
