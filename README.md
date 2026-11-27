@@ -85,9 +85,3 @@ Open your bash console and enter:
 cd /home/MoodyTunes/MoodyTunes
 git pull
 ```
-
-
-# PythonAnywhere
-Username: MoodyTunes
-Email: mergejohndoe@gmail.com
-Password: 3YfS$pSskAw$xvH
