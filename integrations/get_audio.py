@@ -4,12 +4,17 @@ import spotipy
 from spotipy.oauth2 import SpotifyClientCredentials
 import requests
 import re
+from pathlib import Path
 
-load_dotenv()
+env_path = Path(__file__).resolve().parent.parent / ".env"
+load_dotenv(env_path)
 
 # Set your credentials (or use environment variables)
 CLIENT_ID = os.getenv('CLIENT_ID')
 CLIENT_SECRET = os.getenv('CLIENT_SECRET')
+
+if not CLIENT_ID or not CLIENT_SECRET:
+    raise RuntimeError(f"Spotify credentials missing. Looked for .env at: {env_path} (exists: {env_path.exists()})")
 
 # Use Client Credentials (NO REDIRECT URI NEEDED!)
 sp = spotipy.Spotify(

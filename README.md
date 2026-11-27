@@ -1,7 +1,7 @@
 # MoodyTunes
 
 # Introduction
-
+MoodyTunes helps you find music to match your mood. Choose how you're feeling and discover songs that fit the moment.
 
 
 
@@ -76,7 +76,22 @@ Go back to the main PythonAnywhere screen and go to the Web tab and click Add a 
 Click Next, select Flask from the options, select your version of Python.
 Replace the path with the path to your main App.py. Hit next.
 
-Finally, you must manually replace your App.py with the one from Github and PythonAnywhere writes over it.
+You must manually replace your App.py with the one from Github and PythonAnywhere writes over it.
+
+Make sure to add your .env file to the /home/MoodyTunes/MoodyTunes folder:
+```
+API_KEY = '...'
+CLIENT_ID = "..."
+CLIENT_SECRET = "..."
+```
+
+Return to your terminal and enter:
+```
+cd cd MoodyTunes/ &&
+pip3 install -r requirements.txt
+```
+
+Now that your modules are installed, you can visit the Web tab, reload the site, and visit the page.
 
 ### For future updates.
 To update your project for new changes to github run the following.
