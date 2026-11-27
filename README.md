@@ -3,7 +3,9 @@
 # Introduction
 MoodyTunes helps you find music to match your mood. Choose how you're feeling and discover songs that fit the moment.
 
+Visit: https://moodytunes.pythonanywhere.com/
 
+Note: Site may be down if we forget to renew expiration date.
 
 
 # Local Deployment
